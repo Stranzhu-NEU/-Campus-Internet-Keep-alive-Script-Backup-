@@ -16,7 +16,7 @@ When a device connected to the Campus Network, it would trigger a Wed Portal Ide
 
 6.Stick the information to the notepad and compare the parameter mentioned in the script. 
 
-7.Replace the parameter you have just got. 
+7.Replace the parameter with the one in the script you have just got(in the line 60). 
 
 8.Send the script to the OpenWRT device and set it as a cron task(through Luci or SSH).
 
