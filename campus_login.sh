@@ -8,11 +8,11 @@ PING_IP="223.5.5.5"
 PROBE_URL="http://connect.rom.miui.com/generate_204"
 COOLDOWN_SEC=30
 
-AUTH_USER="19080553294"
-AUTH_PASS="060785"
-WLAN_AC_NAME="HE-QHD-KFQSNL-BAS-5.MAN.NE40E"
-WLAN_AC_IP="27.129.40.11"
-PUBLIC_IP="172.17.32.18"
+AUTH_USER="REPLACE IT WITH YOUR OWN ACCOUNT"
+AUTH_PASS="REPLACE IT WITH YOUR OWN PASSWORDS"
+WLAN_AC_NAME="FIND IT IN THE PACKAGE YOU CAPTURED"
+WLAN_AC_IP="FIND IT IN THE PACKAGE YOU CAPTURED"
+PUBLIC_IP="FIND IT IN THE PACKAGE YOU CAPTURED"
 
 log_msg() {
     command -v logger >/dev/null 2>&1 && logger -t "$LOG_TAG" "$1"
@@ -76,7 +76,7 @@ do_login() {
         -H 'X-Requested-With: XMLHttpRequest' \
         --data-raw "username=${AUTH_USER}&password=${AUTH_PASS}&userip=${wan_ip}&publicIP=${PUBLIC_IP}&wlanAcIp=${WLAN_AC_IP}&deviceType=pc" 2>&1)"
     rc=$?
-    [ -n "$resp" ] && log_msg "������Ӧ: $resp"
+    [ -n "$resp" ] && log_msg "网关响应: $resp"
     return "$rc"
 }
 
@@ -90,7 +90,7 @@ fi
 
 wan_ip="$(get_wan_ip)"
 if [ -z "$wan_ip" ]; then
-    log_msg "WAN IP Ϊ�գ�������֤�ȴ�����/DHCP"
+    log_msg "WAN IP 为空，跳过认证等待拨号/DHCP"
     exit 0
 fi
 
@@ -107,15 +107,15 @@ if [ -f "$STAMP_FILE" ]; then
 fi
 
 printf '%s\n' "$now_ts" >"$STAMP_FILE"
-log_msg "��⵽����δͨ��ʹ�� WAN IP ($wan_ip) ���� Portal ��¼"
+log_msg "检测到网络未通，使用 WAN IP ($wan_ip) 发起 Portal 登录"
 
 if do_login "$wan_ip"; then
     sleep 3
     if check_online; then
-        log_msg "Portal ��¼�ɹ��������ѻָ�"
+        log_msg "Portal 登录成功，外网已恢复"
     else
-        log_msg "���ύ��¼���󣬵�������δ�ָ��������Ϸ�������Ӧ�Ų�"
+        log_msg "已提交登录请求，但外网仍未恢复，请结合上方网关响应排查"
     fi
 else
-    log_msg "��¼����ִ��ʧ��"
+    log_msg "登录请求执行失败"
 fi
