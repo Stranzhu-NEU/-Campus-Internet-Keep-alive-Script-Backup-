@@ -8,12 +8,6 @@ PING_IP="223.5.5.5"
 PROBE_URL="http://connect.rom.miui.com/generate_204"
 COOLDOWN_SEC=30
 
-AUTH_USER="REPLACE IT WITH YOUR OWN ACCOUNT"
-AUTH_PASS="REPLACE IT WITH YOUR OWN PASSWORDS"
-WLAN_AC_NAME="FIND IT IN THE PACKAGE YOU CAPTURED"
-WLAN_AC_IP="FIND IT IN THE PACKAGE YOU CAPTURED"
-PUBLIC_IP="FIND IT IN THE PACKAGE YOU CAPTURED"
-
 log_msg() {
     command -v logger >/dev/null 2>&1 && logger -t "$LOG_TAG" "$1"
     printf '%s [%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$LOG_TAG" "$1"
@@ -63,18 +57,7 @@ check_online() {
 
 do_login() {
     wan_ip="$1"
-    resp="$(/usr/bin/curl -sS --connect-timeout 5 --max-time 10 --insecure \
-        "http://124.236.57.170:8080/login" \
-        -H 'Accept: */*' \
-        -H 'Accept-Language: zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6' \
-        -H 'Connection: keep-alive' \
-        -H 'Content-Type: application/x-www-form-urlencoded; charset=UTF-8' \
-        -b "username=${AUTH_USER}; password=${AUTH_PASS}" \
-        -H 'Origin: http://124.236.57.170:8080' \
-        -H "Referer: http://124.236.57.170:8080/index?wlanuserip=${wan_ip}&wlanacname=${WLAN_AC_NAME}&wlanacip=${WLAN_AC_IP}" \
-        -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0' \
-        -H 'X-Requested-With: XMLHttpRequest' \
-        --data-raw "username=${AUTH_USER}&password=${AUTH_PASS}&userip=${wan_ip}&publicIP=${PUBLIC_IP}&wlanAcIp=${WLAN_AC_IP}&deviceType=pc" 2>&1)"
+    resp="$(REPLACE IT WITH THE COMMAND YOU HAVE JUST CAPTURED)"
     rc=$?
     [ -n "$resp" ] && log_msg "网关响应: $resp"
     return "$rc"
